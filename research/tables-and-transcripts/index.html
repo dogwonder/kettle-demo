@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Note: transcribing meetings and reading tables from pictures · Kettle</title>
+    <meta name="description" content="Two of Kettle&#39;s first Mac tools turned recordings into text and pictures of tables into spreadsheets. What I tried, what it showed, and why neither carries on in the app.">
+    <meta property="og:title" content="Note: transcribing meetings and reading tables from pictures · Kettle">
+    <meta property="og:description" content="Two of Kettle&#39;s first Mac tools turned recordings into text and pictures of tables into spreadsheets. What I tried, what it showed, and why neither carries on in the app.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="/site.css">
+    <script type="module" src="/main.js"></script>
+    <script src="/stats.js" data-endpoint="https://stats.co-local.co.uk/c" data-site="kttl" data-page="research/tables-and-transcripts" defer></script>
+  </head>
+  <body>
+    <a class="govuk-skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-bar">
+        <a href="/" class="wordmark" aria-label="Kettle home">
+          <svg class="brand-mark" viewBox="52 0 581.14 246" aria-hidden="true" focusable="false">
+  <path fill="#7385a0" d="M394.8 245.92V0H451.58V10H482.88L451.58 51.99V245.92Z"/>
+  <path fill="#9daaba" d="M296.54 245.92V45H353.32V93.45H401.56V139.84H353.32V245.92Z"/>
+  <path fill="#c9d3e0" d="M198.28 245.92V139.84H150.04V93.45H198.28V45H255.06V93.45H303.3V139.84H255.06V245.92Z"/>
+  <path fill="#ffffff" d="M52 0 L52 245.92 L108.78 245.92 L108.78 205.06 L149.64 245.92 L229.76 245.92 L146.72 162.88 L216.14 93.45 L144.52 93.45 L108.78 129.19 L108.78 0 Z"/>
+  <g class="cup-mark" transform="translate(448.72 40.94) scale(6.831)">
+    <path fill="currentColor" d="M6 30 V16 H22 V30 Z M22 19 H27 V26 H22 V23 H24 V22 H22 Z"/>
+            <path class="cup-steam" d="M11.5 12.5 V8 H14.4 V10.3 H20 V12.5 Z"/>
+            <path class="cup-steam" d="M14 6 V2 H16.6 V4 H21 V6 Z"/>
+  </g>
+</svg>
+        </a>
+        <nav class="site-nav" aria-label="Primary"><a href="/tools/">Tools</a>
+          <a href="/demo/">Demos</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/research/" aria-current="true">Research</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="page-title">
+<p class="eyebrow">Research · note</p>
+<h1 id="page-title">Transcribing meetings and reading tables from pictures</h1>
+<p class="lede">Two of Kettle's first Mac tools turned something hard to use into something you can edit: a recording into a transcript, and a picture of a table into a spreadsheet. Both worked well enough to learn from. Neither carries on as a tool in the app, mostly because a Mac, a phone or a chatbot already does the main job.</p>
+<p class="small muted">Written on 29 December 2026.</p>
+</section>
+<div class="govuk-inset-text">
+<p><strong>I've retired Meeting Notes.</strong> It was never available to download. Tables has left the development app too, and stays on this site as a <a href="/demo/tables/">demo</a>. It was a useful proof of concept early on: a simple experiment that fed into other tools.</p>
+</div>
+<section aria-labelledby="what-i-tried-title">
+<h2 id="what-i-tried-title">What I tried</h2>
+<dl class="govuk-summary-list">
+<div class="govuk-summary-list__row">
+<dt class="govuk-summary-list__key">Meeting Notes</dt>
+<dd class="govuk-summary-list__value">Pick a recording, and a speech model (Whisper small.en, 486 MB) drafts the transcript on the Mac. You play the audio beside the text, fix the mistakes and save it.</dd>
+</div>
+<div class="govuk-summary-list__row">
+<dt class="govuk-summary-list__key">Tables</dt>
+<dd class="govuk-summary-list__value">Pick a photo of a printed table, and four small models (34 MB together) draft the cells. You check them beside the picture and save a CSV. It also reads PDF bank statements, with plain code and no model.</dd>
+</div>
+</dl>
+</section>
+<section id="transcripts" aria-labelledby="transcripts-title">
+<h2 id="transcripts-title">What happened with transcripts</h2>
+<p>I compared Meeting Notes with Apple's Voice Memos on eight short train announcements, recorded on a phone. Voice Memos made 41 word errors and Meeting Notes made 59, over 653 words. I edited one of the eight correct versions from Apple's own text, which favours Apple.</p>
+<p>I also tried pulling action items out of transcripts. Across three public meetings, 46 of 60 suggestions weren't actions, so I dropped it.</p>
+<p>Then, on 29 December 2026, I dragged an audio file into Apple Notes and got a transcript. That's the job Meeting Notes was built for, already on the Mac. I have no record of ever using Meeting Notes on a real meeting.</p>
+</section>
+<section id="tables" aria-labelledby="tables-title">
+<h2 id="tables-title">What happened with tables</h2>
+<p>On two cropped phone photos of made-up tables, every cell came back right. My own pictures were harder. Of 12 I tried, Tables refused three (two handwritten, one small and tilted), and two came back too broken to be worth fixing. I later used two of the saved files.</p>
+<p>Copying a few figures from a picture is now built into the Mac as Live Text, and a chatbot can turn a picture into a table. In <a href="/research/agent-guide-study/">an earlier study</a>, Claude Code got seven small made-up tables right just by looking at them; my reader got six.</p>
+<p>The part of Tables I do use is the statement reader. It needs no model, and it's now in <a href="/regulars/">Regulars</a>, the tool that uses statements.</p>
+</section>
+<section id="learned" aria-labelledby="learned-title">
+<h2 id="learned-title">What I learned</h2>
+<p>Testing what the device already does should have come first: dragging one file into Notes took a moment and settled whether I needed Meeting Notes. Pulling words or cells out of a file isn't where my tools add much; putting the draft beside its source so you can check it might be, and that's the part I'm keeping alongside the plain-code statement reader.</p>
+</section>
+<section id="decision" aria-labelledby="decision-title">
+<h2 id="decision-title">What I'm doing now</h2>
+<p>Meeting Notes and Tables are both out of the app and off the Tools page. Tables keeps its <a href="/tables/">page</a> and its demo as a record of the experiment. If you want a transcript, try Apple Notes or Voice Memos first, and listen back before you rely on it. If you want to strip personal details from a transcript before pasting it into a chatbot, <a href="/share-copy/">Share Copy</a> still opens saved or pasted text.</p>
+</section>
+<section id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">What this doesn't tell you</h2>
+<ul class="govuk-list govuk-list--bullet">
+<li>How either transcriber does on a meeting. The comparison was eight short announcements, not meetings, with one person speaking over a train's speakers.</li>
+<li>Anything about long recordings, including whether Notes handles one. I tried one file in Notes and didn't write down its type or length.</li>
+<li>How accurate Notes is. The comparison used Voice Memos on a phone, in September.</li>
+<li>How Live Text or a chatbot does on the 12 pictures. I didn't run them on those.</li>
+<li>What anyone else would find. I was the only person using either tool.</li>
+<li>I didn't measure energy.</li>
+</ul>
+</section>
+<section aria-labelledby="the-detail-title">
+<h2 id="the-detail-title">The detail</h2>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">The numbers</span></summary>
+  <div class="govuk-details__text">
+    <div class="table-scroll">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">Word errors on eight short train announcements, 653 words, 15 September 2026</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Transcript from</th><th scope="col" class="govuk-table__header">Wrong words</th><th scope="col" class="govuk-table__header">Missed words</th><th scope="col" class="govuk-table__header">Added words</th><th scope="col" class="govuk-table__header">Total</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Apple&#39;s Voice Memos</th>
+        <td class="govuk-table__cell">32</td><td class="govuk-table__cell">3</td><td class="govuk-table__cell">6</td><td class="govuk-table__cell">41</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Meeting Notes, Whisper small.en</th>
+        <td class="govuk-table__cell">37</td><td class="govuk-table__cell">8</td><td class="govuk-table__cell">14</td><td class="govuk-table__cell">59</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Meeting Notes, Whisper base.en</th>
+        <td class="govuk-table__cell">62</td><td class="govuk-table__cell">9</td><td class="govuk-table__cell">19</td><td class="govuk-table__cell">90</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    <p>Counted against corrected transcripts, ignoring capitals and punctuation. Whisper base.en was the model Meeting Notes started with; small.en replaced it after this comparison.</p>
+    <div class="table-scroll">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">What Tables did with 12 pictures of my own, 14 September 2026</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Outcome</th><th scope="col" class="govuk-table__header">Pictures</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Gave a draft</th>
+        <td class="govuk-table__cell">9</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Of those, too broken to be worth fixing</th>
+        <td class="govuk-table__cell">2</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Refused</th>
+        <td class="govuk-table__cell">3</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">CSV later used</th>
+        <td class="govuk-table__cell">2</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    <p>I cropped nine of the 12 pictures by hand before Tables read them. The <a href="/evidence/">Tables evidence page</a> has the rest of its checks.</p>
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Record source and dates</span></summary>
+  <div class="govuk-details__text">
+    <p>Copied on 2026-12-29 from issues 36 and 214, cups/meeting-notes/docs/validation.md, docs/evidence-meeting-notes-actions-2026-09-28.md and cups/tables/docs/first-ten.md in dogwonder/kettle-cups at 298b267. This page is a reviewed copy of those records. Building the site runs no model.</p>
+    <p>The recordings, transcripts and pictures stay on my own devices; only counts are published. Models: <a href="https://huggingface.co/Systran/faster-whisper-small.en/tree/d1d751a5f8271d482d14ca55d9e2deeebbae577f">Whisper small.en</a> and <a href="https://huggingface.co/Systran/faster-whisper-base.en/tree/3d3d5dee26484f91867d81cb899cfcf72b96be6c">Whisper base.en</a>, both in Systran's CTranslate2 export, and <a href="/evidence/#model">the four Tables models</a>.</p>
+  </div>
+</details>
+</section>
+
+    </main>
+    <footer class="site-footer">
+      <p>Kettle · small tools with results you can check</p>
+      <p><a href="/style-guide/">App style guide</a> · <a href="/privacy/">Privacy</a></p>
+      <p>Built from e000c21 on 2026-12-29. Loads no fonts, scripts or images from other hosts.</p>
+    </footer>
+  </body>
+</html>

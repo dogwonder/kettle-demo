@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Privacy · Kettle</title>
+    <meta name="description" content="This site counts how often each page is loaded, and keeps nothing about you.">
+    <meta property="og:title" content="Privacy · Kettle">
+    <meta property="og:description" content="This site counts how often each page is loaded, and keeps nothing about you.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="/site.css">
+    <script type="module" src="/main.js"></script>
+    <script src="/stats.js" data-endpoint="https://stats.co-local.co.uk/c" data-site="kttl" data-page="privacy" defer></script>
+  </head>
+  <body>
+    <a class="govuk-skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-bar">
+        <a href="/" class="wordmark" aria-label="Kettle home">
+          <svg class="brand-mark" viewBox="52 0 581.14 246" aria-hidden="true" focusable="false">
+  <path fill="#7385a0" d="M394.8 245.92V0H451.58V10H482.88L451.58 51.99V245.92Z"/>
+  <path fill="#9daaba" d="M296.54 245.92V45H353.32V93.45H401.56V139.84H353.32V245.92Z"/>
+  <path fill="#c9d3e0" d="M198.28 245.92V139.84H150.04V93.45H198.28V45H255.06V93.45H303.3V139.84H255.06V245.92Z"/>
+  <path fill="#ffffff" d="M52 0 L52 245.92 L108.78 245.92 L108.78 205.06 L149.64 245.92 L229.76 245.92 L146.72 162.88 L216.14 93.45 L144.52 93.45 L108.78 129.19 L108.78 0 Z"/>
+  <g class="cup-mark" transform="translate(448.72 40.94) scale(6.831)">
+    <path fill="currentColor" d="M6 30 V16 H22 V30 Z M22 19 H27 V26 H22 V23 H24 V22 H22 Z"/>
+            <path class="cup-steam" d="M11.5 12.5 V8 H14.4 V10.3 H20 V12.5 Z"/>
+            <path class="cup-steam" d="M14 6 V2 H16.6 V4 H21 V6 Z"/>
+  </g>
+</svg>
+        </a>
+        <nav class="site-nav" aria-label="Primary"><a href="/tools/">Tools</a>
+          <a href="/demo/">Demos</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/research/">Research</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="page-title">
+<p class="eyebrow">About</p>
+<h1 id="page-title">Privacy</h1>
+<p class="lede">This site counts how often each page is loaded, and keeps nothing about you.</p>
+</section>
+<section aria-labelledby="what-it-counts-title">
+<h2 id="what-it-counts-title">What it counts</h2>
+<ul class="govuk-list govuk-list--bullet">
+<li>Each page load adds one to that page's total for the day. If you arrived from somewhere other than this site, and didn't just reload the page or go back to it, the counter also adds one to that page's visits for the day. Your browser works that out and sends only a yes or no.</li>
+<li>The site keeps nothing else: no cookies, nothing stored in your browser, no IDs, and no record of who you are, which site you came from or what else you looked at.</li>
+<li>In a demo, the counter counts the demo page load and sends nothing about what you do in the tool inside it.</li>
+<li>If your browser sends Global Privacy Control or Do Not Track, the counter counts nothing.</li>
+<li>The counter keeps daily totals for 90 days.</li>
+</ul>
+</section>
+<section aria-labelledby="who-handles-what-title">
+<h2 id="who-handles-what-title">Who handles what</h2>
+<ul class="govuk-list govuk-list--bullet">
+<li><strong>GitHub Pages</strong> hosts the site. Like any web host, it sees your IP address when it sends you a page. Its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains what it keeps.</li>
+<li><strong>The page counter</strong> is my own, and it runs on <strong>Cloudflare</strong>. Cloudflare handles your IP address to deliver the count and to block floods of requests. The counter itself keeps only the daily totals. Cloudflare is a US company, and its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a> covers transfers out of the UK.</li>
+</ul>
+</section>
+<section aria-labelledby="why-title">
+<h2 id="why-title">Why</h2>
+<p>To see which pages people read. The totals can't identify anyone, so there's nothing about you to ask for, change or delete.</p>
+<p>Questions: <a href="https://dogwonder.co.uk">Rich Holman</a>.</p>
+</section>
+
+    </main>
+    <footer class="site-footer">
+      <p>Kettle · small tools with results you can check</p>
+      <p><a href="/style-guide/">App style guide</a> · <a href="/privacy/" aria-current="page">Privacy</a></p>
+      <p>Built from e000c21 on 2026-12-29. Loads no fonts, scripts or images from other hosts.</p>
+    </footer>
+  </body>
+</html>

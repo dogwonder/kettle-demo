@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Study: a hosted reading model against a quick parser · Kettle</title>
+    <meta name="description" content="Cloudflare&#39;s reading model found more facts on funders&#39; pages than a quick parser. Then Cloudflare replaced it overnight, and the new version made up areas on 14 pages that state none.">
+    <meta property="og:title" content="Study: a hosted reading model against a quick parser · Kettle">
+    <meta property="og:description" content="Cloudflare&#39;s reading model found more facts on funders&#39; pages than a quick parser. Then Cloudflare replaced it overnight, and the new version made up areas on 14 pages that state none.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="/site.css">
+    <script type="module" src="/main.js"></script>
+    <script src="/stats.js" data-endpoint="https://stats.co-local.co.uk/c" data-site="kttl" data-page="research/reading-model-study" defer></script>
+  </head>
+  <body>
+    <a class="govuk-skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-bar">
+        <a href="/" class="wordmark" aria-label="Kettle home">
+          <svg class="brand-mark" viewBox="52 0 581.14 246" aria-hidden="true" focusable="false">
+  <path fill="#7385a0" d="M394.8 245.92V0H451.58V10H482.88L451.58 51.99V245.92Z"/>
+  <path fill="#9daaba" d="M296.54 245.92V45H353.32V93.45H401.56V139.84H353.32V245.92Z"/>
+  <path fill="#c9d3e0" d="M198.28 245.92V139.84H150.04V93.45H198.28V45H255.06V93.45H303.3V139.84H255.06V245.92Z"/>
+  <path fill="#ffffff" d="M52 0 L52 245.92 L108.78 245.92 L108.78 205.06 L149.64 245.92 L229.76 245.92 L146.72 162.88 L216.14 93.45 L144.52 93.45 L108.78 129.19 L108.78 0 Z"/>
+  <g class="cup-mark" transform="translate(448.72 40.94) scale(6.831)">
+    <path fill="currentColor" d="M6 30 V16 H22 V30 Z M22 19 H27 V26 H22 V23 H24 V22 H22 Z"/>
+            <path class="cup-steam" d="M11.5 12.5 V8 H14.4 V10.3 H20 V12.5 Z"/>
+            <path class="cup-steam" d="M14 6 V2 H16.6 V4 H21 V6 Z"/>
+  </g>
+</svg>
+        </a>
+        <nav class="site-nav" aria-label="Primary"><a href="/tools/">Tools</a>
+          <a href="/demo/">Demos</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/research/" aria-current="true">Research</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="page-title">
+<p class="eyebrow">Research · sixth study</p>
+<h1 id="page-title">A hosted reading model against a quick parser</h1>
+<p class="lede">The <a class="govuk-link" href="/funding-watch/">funding watch</a> needs a few facts from each funder's page: deadlines, grant sizes, income limits, area. I tested whether Cloudflare's reading model, Clairic, found them better than plain code. It did, by enough to use it. A month later Cloudflare replaced the model behind the same name, and I ran the same test again.</p>
+<p class="small muted">Run on 21 October 2026, and re-scored on 19 November 2026.</p>
+</section>
+<div class="govuk-inset-text">
+<p><strong>This is what the funding watch runs on.</strong> The watch reads public funders' pages only. Every date and amount it shows has to appear in the page text, and it says &quot;Not stated on the page&quot; rather than guess.</p>
+</div>
+<section aria-labelledby="what-i-tried-title">
+<h2 id="what-i-tried-title">What I tried</h2>
+<p>Two ways of reading the same 41 funders' pages:</p>
+<ol class="govuk-list govuk-list--number">
+<li><strong>A quick parser:</strong> plain code I wrote for dates, pound amounts and place names without looking at the pages.</li>
+<li><strong>Clairic:</strong> Cloudflare's hosted reading model. It reads one fact at a time, estimates the chance that the page omits that fact, and returns the exact wording it pulled from.</li>
+</ol>
+<p>A separate AI agent drafted the right answers from the page text alone, without seeing either method's output. I checked its answers on the five pages that decided the result, and all five were right.</p>
+</section>
+<section id="result" aria-labelledby="result-title">
+<h2 id="result-title">What happened</h2>
+<p>The pages stated 49 of the facts I asked for. Clairic found 38 and the parser 33. Clairic also gave fewer wrong extras to rule out, 11 against 13. Every area it gave was quoted word for word from its page. The whole run cost under 2p.</p>
+<p>Most pages don't state much. Only 4 of the 41 gave a deadline. That ended a separate idea, a calendar of grant deadlines, because there aren't enough deadlines to fill one.</p>
+</section>
+<section id="rule" aria-labelledby="rule-title">
+<h2 id="rule-title">Changing the rule after the results</h2>
+<p>Before the run, I'd fixed a strict rule: use the model for a fact only if it gets more right <em>and</em> makes up no more than the parser. On that rule, the parser won on dates, because it found almost nothing and so made nothing up.</p>
+<p>Once I saw the results, I realised that was the wrong rule for how I'd use it. I read every email myself, so a wider net I narrow by eye is worth more than a tight one that misses things. I changed the rule to &quot;whichever finds more of what the page states&quot;.</p>
+<p>Changing a rule after seeing the results is how you fool yourself, so I tested the new rule on pages nobody had looked at: the 32 readable application pages of the funders the watch follows. Clairic found 45 of the 55 stated facts and the parser 28, with 8 extras to rule out against 18.</p>
+</section>
+<section id="swap" aria-labelledby="swap-title">
+<h2 id="swap-title">Then the model changed overnight</h2>
+<p>On 18 November 2026, Cloudflare swapped the model behind the same name. A 9-billion-parameter preview became a 27-billion-parameter model, and the funding watch was running on it without me deploying anything.</p>
+<p>I ran the new version, and a new smaller &quot;flash&quot; version, through the same test, with the same pages, questions and answers, and nothing tuned.</p>
+<ul class="govuk-list govuk-list--bullet">
+<li><strong>Dates and amounts:</strong> the new 27B model matched or beat the old one.</li>
+<li><strong>Area:</strong> it made up an area on 14 pages that state none, against 2 before. Every place it gave was named somewhere on the page, such as &quot;UK registered charity&quot; or an address, so checking the wording against the page can't catch it.</li>
+<li><strong>Cost:</strong> it read about 11,600 input tokens a page instead of 3,600, and took 2.7 seconds a request instead of 0.4. From 1 December 2026 its price per token more than doubled.</li>
+</ul>
+<p>None of the made-up areas would have ruled out a Hackney charity, so nothing the watch showed went badly wrong. But the watch itself had no way to know the model had changed, and nor would anyone reading its emails.</p>
+</section>
+<section id="decision" aria-labelledby="decision-title">
+<h2 id="decision-title">What I'm doing now</h2>
+<p>Clairic reads prose pages, and plain code reads structured feeds like RSS and APIs. Every fact the watch stores records which version of the model read it. When a different version re-reads a page, the email warns that some of the change may come from the model's reading rather than from the page itself.</p>
+<p>The area check stays, though I've no fix for the made-up areas: a page that mentions &quot;UK&quot; somewhere really does say it. If I change how the watch reads areas, I'll test the change on pages nobody has looked at.</p>
+</section>
+<section id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">What this doesn't tell you</h2>
+<p>These counts don't show how a better parser would do. About half the parser's misses were gaps a second draft would close, and I chose not to write a custom parser for every layout because that's the point of using a reading model. They also tell you little about dates on their own (only six dated facts appeared across the 41 pages) or about other kinds of pages beyond one Hackney charity's funders.</p>
+</section>
+<section aria-labelledby="the-detail-title">
+<h2 id="the-detail-title">The detail</h2>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">The numbers</span></summary>
+  <div class="govuk-details__text">
+    <div class="table-scroll">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">Facts found on 41 &quot;what we fund&quot; pages, out of those the page states</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Fact</th><th scope="col" class="govuk-table__header">Stated</th><th scope="col" class="govuk-table__header">Clairic found</th><th scope="col" class="govuk-table__header">Parser found</th><th scope="col" class="govuk-table__header">Extras to rule out: Clairic, parser</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Deadline</th>
+        <td class="govuk-table__cell">4</td><td class="govuk-table__cell">3</td><td class="govuk-table__cell">1</td><td class="govuk-table__cell">1, 0</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Next round opens</th>
+        <td class="govuk-table__cell">2</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">0</td><td class="govuk-table__cell">1, 0</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Smallest grant</th>
+        <td class="govuk-table__cell">2</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">2, 2</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Largest grant</th>
+        <td class="govuk-table__cell">9</td><td class="govuk-table__cell">9</td><td class="govuk-table__cell">8</td><td class="govuk-table__cell">3, 4</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Income limit</th>
+        <td class="govuk-table__cell">7</td><td class="govuk-table__cell">7</td><td class="govuk-table__cell">5</td><td class="govuk-table__cell">0, 1</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Area</th>
+        <td class="govuk-table__cell">25</td><td class="govuk-table__cell">15</td><td class="govuk-table__cell">17</td><td class="govuk-table__cell">4, 6</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">All facts</th>
+        <td class="govuk-table__cell">49</td><td class="govuk-table__cell">38</td><td class="govuk-table__cell">33</td><td class="govuk-table__cell">11, 13</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    <div class="table-scroll">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">The same comparison on the 32 readable application pages of the funders the watch follows</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Pages</th><th scope="col" class="govuk-table__header">Facts stated</th><th scope="col" class="govuk-table__header">Clairic found</th><th scope="col" class="govuk-table__header">Parser found</th><th scope="col" class="govuk-table__header">Extras to rule out: Clairic, parser</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">32 application pages</th>
+        <td class="govuk-table__cell">55</td><td class="govuk-table__cell">45</td><td class="govuk-table__cell">28</td><td class="govuk-table__cell">8, 18</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    <div class="table-scroll">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">The same 41 pages and answers, re-scored after the swap: right of 41, then made up, for the old preview, the new 27B and the new flash</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Fact</th><th scope="col" class="govuk-table__header">Right: preview, 27B, flash</th><th scope="col" class="govuk-table__header">Made up: preview, 27B, flash</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Deadline</th>
+        <td class="govuk-table__cell">39, 40, 39</td><td class="govuk-table__cell">1, 1, 1</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Next round opens</th>
+        <td class="govuk-table__cell">40, 40, 38</td><td class="govuk-table__cell">1, 1, 3</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Smallest grant</th>
+        <td class="govuk-table__cell">39, 40, 40</td><td class="govuk-table__cell">2, 1, 1</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Largest grant</th>
+        <td class="govuk-table__cell">38, 40, 39</td><td class="govuk-table__cell">2, 1, 0</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Income limit</th>
+        <td class="govuk-table__cell">41, 40, 41</td><td class="govuk-table__cell">0, 0, 0</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Area</th>
+        <td class="govuk-table__cell">29, 26, 27</td><td class="govuk-table__cell">2, 14, 7</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    <p>"Right" counts a blank as right when the page states nothing, which is why these numbers are much higher than the facts found. The parser's answers are unchanged across versions: 30 areas right and 3 made up. On the 32 application pages, the 27B model made up an area on 8 against 1 for the preview.</p>
+    <div class="table-scroll">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">What one page cost to read, old preview against the new 27B</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">What was measured</th><th scope="col" class="govuk-table__header">Preview</th><th scope="col" class="govuk-table__header">27B</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Input tokens per page</th>
+        <td class="govuk-table__cell">about 3,600</td><td class="govuk-table__cell">about 11,600</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Time per request</th>
+        <td class="govuk-table__cell">0.4 s</td><td class="govuk-table__cell">2.7 s</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Price per million input tokens</th>
+        <td class="govuk-table__cell">$0.10</td><td class="govuk-table__cell">$0.10 until 1 December 2026, then $0.24</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">How the test was set up</span></summary>
+  <div class="govuk-details__text">
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The task: read single facts from a funder&#39;s page: the deadline, when the next round opens, the smallest and largest grant, the income limit and the area it funds.</li><li>The reading model: Clairic, Cloudflare&#39;s hosted model on Workers AI, asked for single facts only. When Clairic estimated at least an even chance that the page omitted a fact (0.5 or more), I counted it as not stated.</li><li>The parser: plain code I wrote for dates, pound amounts and places without looking at the pages, and never improved afterwards.</li><li>Pages: the 41 readable &quot;what we fund&quot; pages I fetched on 20 October 2026 for the funder-fit study. I picked them for fit, not as application pages.</li><li>Truth: drafted blind by a separate AI agent from the page text alone, with the same field definitions. I checked it on the five pages that decided the date and money results, and all five were right.</li><li>My first rule picked a method for a fact only if that method got more right and made up no more. After seeing the results I changed the rule to whichever finds more stated facts, because I read every email and can rule an extra out by eye. Since I changed it after seeing the results, I tested that rule on the 32 application pages the funding watch follows, which I hadn&#39;t tuned against.</li><li>On 19 November 2026 I re-scored only Clairic, on the same pages, fields and truth, reusing the parser&#39;s saved answers. I tuned nothing.</li>
+    </ul>
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Everything this doesn't show</span></summary>
+  <div class="govuk-details__text">
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Anything about dates on their own. Only six dated facts were stated across the 41 pages.</li><li>How a better parser would do. About half its misses were gaps a second draft would close. I chose not to write one for each kind of page, which is the point of using the reading model.</li><li>Whether the truth is right on the pages I didn&#39;t check. An AI agent drafted it and I checked five.</li><li>Cloudflare&#39;s own claims for the new versions. Their evaluations are self-reported, so I ran mine.</li><li>How the reading model does on other kinds of page. These are funders&#39; pages for one charity in one borough.</li><li>I didn&#39;t measure energy.</li>
+    </ul>
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Record source and dates</span></summary>
+  <div class="govuk-details__text">
+    <p>Copied on 2026-12-09 from issues 3 and 8 in dogwonder/kettle-cups-cloud: the comments of 21 October 2026 and the re-scores of 19 November 2026. This page is a reviewed copy of those counts. Building the site runs no model.</p>
+    <p>Only public pages were read. Models: <code>@cf/cloudflare/clairic</code> on Cloudflare Workers AI, the preview until 18 November 2026 and <code>clairic-27b</code> after it, and <code>@cf/cloudflare/clairic-flash</code>. The current weights are linked from the <a class="govuk-link" href="/funding-watch/#models">funding watch's model list</a>.</p>
+  </div>
+</details>
+</section>
+
+    </main>
+    <footer class="site-footer">
+      <p>Kettle · small tools with results you can check</p>
+      <p><a href="/style-guide/">App style guide</a> · <a href="/privacy/">Privacy</a></p>
+      <p>Built from e000c21 on 2026-12-29. Loads no fonts, scripts or images from other hosts.</p>
+    </footer>
+  </body>
+</html>

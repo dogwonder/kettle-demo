@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Study: Apple&#39;s name tagger against hand-written rules · Kettle</title>
+    <meta name="description" content="I expected Apple&#39;s built-in name tagger to find names and places in letters better than Text&#39;s hand-written rules. On seven of my own letters it changed three things, all for the worse.">
+    <meta property="og:title" content="Study: Apple&#39;s name tagger against hand-written rules · Kettle">
+    <meta property="og:description" content="I expected Apple&#39;s built-in name tagger to find names and places in letters better than Text&#39;s hand-written rules. On seven of my own letters it changed three things, all for the worse.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="/site.css">
+    <script type="module" src="/main.js"></script>
+    <script src="/stats.js" data-endpoint="https://stats.co-local.co.uk/c" data-site="kttl" data-page="research/name-tagger-study" defer></script>
+  </head>
+  <body>
+    <a class="govuk-skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-bar">
+        <a href="/" class="wordmark" aria-label="Kettle home">
+          <svg class="brand-mark" viewBox="52 0 581.14 246" aria-hidden="true" focusable="false">
+  <path fill="#7385a0" d="M394.8 245.92V0H451.58V10H482.88L451.58 51.99V245.92Z"/>
+  <path fill="#9daaba" d="M296.54 245.92V45H353.32V93.45H401.56V139.84H353.32V245.92Z"/>
+  <path fill="#c9d3e0" d="M198.28 245.92V139.84H150.04V93.45H198.28V45H255.06V93.45H303.3V139.84H255.06V245.92Z"/>
+  <path fill="#ffffff" d="M52 0 L52 245.92 L108.78 245.92 L108.78 205.06 L149.64 245.92 L229.76 245.92 L146.72 162.88 L216.14 93.45 L144.52 93.45 L108.78 129.19 L108.78 0 Z"/>
+  <g class="cup-mark" transform="translate(448.72 40.94) scale(6.831)">
+    <path fill="currentColor" d="M6 30 V16 H22 V30 Z M22 19 H27 V26 H22 V23 H24 V22 H22 Z"/>
+            <path class="cup-steam" d="M11.5 12.5 V8 H14.4 V10.3 H20 V12.5 Z"/>
+            <path class="cup-steam" d="M14 6 V2 H16.6 V4 H21 V6 Z"/>
+  </g>
+</svg>
+        </a>
+        <nav class="site-nav" aria-label="Primary"><a href="/tools/">Tools</a>
+          <a href="/demo/">Demos</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/research/" aria-current="true">Research</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="page-title">
+<p class="eyebrow">Research · fourth study</p>
+<h1 id="page-title">Apple's name tagger against hand-written rules</h1>
+<p class="lede">Text, on the iPhone, turns a photographed letter into buttons: a new contact, a calendar event. It finds names and places with hand-written rules. I expected Apple's built-in name tagger, which exists for this job, to do better. On seven of my own letters it changed three things, and all three were wrong.</p>
+<p class="small muted">Run on 19 October 2026.</p>
+</section>
+<div class="govuk-inset-text">
+<p><strong>Nothing was built from this.</strong> The rules in <a class="govuk-link" href="/iphone/">Text</a> stayed as they were. This was seven of my own letters and 13 made-up pages, and I judged every difference myself.</p>
+</div>
+<section aria-labelledby="what-i-tried-title">
+<h2 id="what-i-tried-title">What I tried</h2>
+<p>Text's rules look for things like &quot;call&quot; or &quot;contact&quot; followed by a name, a line on its own that looks like a name, and &quot;at&quot; or &quot;in&quot; after a date. They work on the test pages and I knew they'd miss plenty of real ones.</p>
+<p>Apple's NaturalLanguage framework has a tagger that marks people, places and organisations. It's built into every iPhone, runs on the device and doesn't need Apple Intelligence, so it would work on my iPhone 14. That made it the obvious thing to try first.</p>
+<p>I didn't let the tagger decide on its own. It suggested a name or place, and the rules still had to agree: a tagged name had to sit beside the phone number or email it belonged to. I ran this on my Mac with network access blocked, in two steps:</p>
+<ol class="govuk-list govuk-list--number">
+<li><strong>13 made-up pages,</strong> written to have names mid-sentence, firms without &quot;Ltd&quot; and places without &quot;at&quot;.</li>
+<li><strong>Seven of my own letters,</strong> photographed and read by Text.</li>
+</ol>
+</section>
+<section id="result" aria-labelledby="result-title">
+<h2 id="result-title">What happened</h2>
+<p>On the made-up pages, the combined version changed four pages and made none worse. It found a name with no &quot;call&quot; before it, stopped making a contact from a heading, and gave a road closure half its place. That looked promising, but I'd tuned two of its filters on those same pages, so all it showed was that the idea could work.</p>
+<p>On my letters, it changed three things. None were better and all three were worse: it made a contact from an address line in capitals, and gave two events either a sender or a city from an address as their place.</p>
+</section>
+<section id="wrong" aria-labelledby="wrong-title">
+<h2 id="wrong-title">What the tagger got wrong</h2>
+<p>On my letters, the tagger marked capitalised address lines (building, street and estate names, even a shopping centre) as people, and marked surnames, cities, counties and ordinary words like &quot;Invoice&quot;, &quot;PDF&quot; and &quot;APR&quot; as organisations. It tagged a firm ending in &quot;Ltd&quot; as a person and a bare surname as a full name, while missing ordinary places like &quot;the church hall&quot; that the rules already caught.</p>
+<p>The made-up pages tripped it up the same way: it tagged a courier and &quot;Yoga&quot; as people, called &quot;Mon&quot; an organisation, and kept the verb in &quot;Call Jane Smith&quot;. My guess is that letters don't suit it: they're full of capitals, addresses and headings, with very little running prose. I haven't tested that.</p>
+</section>
+<section id="decision" aria-labelledby="decision-title">
+<h2 id="decision-title">What I'm doing now</h2>
+<p>Text's rules stay, and I didn't add the tagger. My test rule was simple: stop if the tagger introduces even one wrong name the rules avoid. It introduced three.</p>
+<p>The letters were still worth reading, because they showed where my rules failed: a sign-off (&quot;Yours sincerely&quot;) taken as a person's name, event titles that were really an invoice number or a postcode, and a date range that ended where it started. I fixed those separately.</p>
+</section>
+<section id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">What this doesn't tell you</h2>
+<p>Seven letters, all mine, share senders and layouts, so this says nothing about other people's post or about running text such as emails and messages. It also says nothing about larger models: Text has to work on phones without Apple Intelligence, so I tried only the built-in tagger.</p>
+</section>
+<section aria-labelledby="the-detail-title">
+<h2 id="the-detail-title">The detail</h2>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">The numbers</span></summary>
+  <div class="govuk-details__text">
+    <div class="table-scroll">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">What changed when the tagger suggested and the rules decided</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Pages</th><th scope="col" class="govuk-table__header">Pages changed</th><th scope="col" class="govuk-table__header">Better</th><th scope="col" class="govuk-table__header">Worse</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Step 1: 13 made-up pages</th>
+        <td class="govuk-table__cell">4</td><td class="govuk-table__cell">4</td><td class="govuk-table__cell">0</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Step 2: 7 of my own letters, photographed</th>
+        <td class="govuk-table__cell">3</td><td class="govuk-table__cell">0</td><td class="govuk-table__cell">3</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    <p>The combined version is the one that would have been built: the tagger suggests, the rules decide. A page counts as changed if its contact or event differs from the rules alone.</p>
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">How the test was set up</span></summary>
+  <div class="govuk-details__text">
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The task: on a page Text has read, find the person&#39;s name and organisation for a new contact, and the place and title for a calendar event.</li><li>The rules: Text&#39;s own patterns, such as a whole line that looks like a name, &quot;call&quot; or &quot;contact&quot; followed by a name, &quot;at&quot; or &quot;in&quot; after a date, and a list of words that mark a firm.</li><li>The tagger: Apple&#39;s NaturalLanguage name tagger (NLTagger with the nameType scheme), which tags people, places and organisations. It&#39;s built into iOS and macOS, runs on the device and doesn&#39;t need Apple Intelligence.</li><li>Three columns per page: the rules as they are, the tagger alone, and the rules deciding with the tagger suggesting. The third is what I would have built.</li><li>I ran this on my Mac with network access blocked, before building anything.</li><li>Step 1: 13 made-up pages, including names mid-sentence, firms without &quot;Ltd&quot; and places without &quot;at&quot;. I tuned two of the combined version&#39;s filters (two-word names only, weekday words never an organisation) on these pages.</li><li>Step 2: 7 of my own letters, photographed and read by Text. I judged each difference by eye: right name, right place, right title.</li><li>My rule before the run: build if the tagger gets more right than the rules on my letters and nothing worse; stop if it adds wrong names the rules didn&#39;t.</li>
+    </ul>
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Everything this doesn't show</span></summary>
+  <div class="govuk-details__text">
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Anything beyond seven letters. They were mine, so they share senders and layouts.</li><li>Whether a different way of combining the two would do better. I tried one combination.</li><li>Other name taggers or larger models. I tried only Apple&#39;s built-in tagger, because Text must work on phones without Apple Intelligence.</li><li>How often the rules are right on letters in general. I only looked at where the two disagreed.</li><li>I didn&#39;t measure energy.</li>
+    </ul>
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Record source and dates</span></summary>
+  <div class="govuk-details__text">
+    <p>Copied on 2026-12-09 from issue 17 in dogwonder/kettle-cups-ios and its result comment of 19 October 2026. This page is a reviewed copy of that record. Building the site runs no model.</p>
+    <p>The letters and their reads stay on my Mac. Only the counts and the kinds of mistake are published, and no letter is quoted. Model: the name tagger in Apple's NaturalLanguage framework, as shipped with macOS. Nothing was downloaded.</p>
+  </div>
+</details>
+</section>
+
+    </main>
+    <footer class="site-footer">
+      <p>Kettle · small tools with results you can check</p>
+      <p><a href="/style-guide/">App style guide</a> · <a href="/privacy/">Privacy</a></p>
+      <p>Built from e000c21 on 2026-12-29. Loads no fonts, scripts or images from other hosts.</p>
+    </footer>
+  </body>
+</html>

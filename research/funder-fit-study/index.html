@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Study: can a model judge whether a funder fits? · Kettle</title>
+    <meta name="description" content="I tested whether a model could read a funder&#39;s own page and judge whether it fits a small charity, as I would. On 19 funders, none beat answering &quot;relevant&quot; every time.">
+    <meta property="og:title" content="Study: can a model judge whether a funder fits? · Kettle">
+    <meta property="og:description" content="I tested whether a model could read a funder&#39;s own page and judge whether it fits a small charity, as I would. On 19 funders, none beat answering &quot;relevant&quot; every time.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="/site.css">
+    <script type="module" src="/main.js"></script>
+    <script src="/stats.js" data-endpoint="https://stats.co-local.co.uk/c" data-site="kttl" data-page="research/funder-fit-study" defer></script>
+  </head>
+  <body>
+    <a class="govuk-skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-bar">
+        <a href="/" class="wordmark" aria-label="Kettle home">
+          <svg class="brand-mark" viewBox="52 0 581.14 246" aria-hidden="true" focusable="false">
+  <path fill="#7385a0" d="M394.8 245.92V0H451.58V10H482.88L451.58 51.99V245.92Z"/>
+  <path fill="#9daaba" d="M296.54 245.92V45H353.32V93.45H401.56V139.84H353.32V245.92Z"/>
+  <path fill="#c9d3e0" d="M198.28 245.92V139.84H150.04V93.45H198.28V45H255.06V93.45H303.3V139.84H255.06V245.92Z"/>
+  <path fill="#ffffff" d="M52 0 L52 245.92 L108.78 245.92 L108.78 205.06 L149.64 245.92 L229.76 245.92 L146.72 162.88 L216.14 93.45 L144.52 93.45 L108.78 129.19 L108.78 0 Z"/>
+  <g class="cup-mark" transform="translate(448.72 40.94) scale(6.831)">
+    <path fill="currentColor" d="M6 30 V16 H22 V30 Z M22 19 H27 V26 H22 V23 H24 V22 H22 Z"/>
+            <path class="cup-steam" d="M11.5 12.5 V8 H14.4 V10.3 H20 V12.5 Z"/>
+            <path class="cup-steam" d="M14 6 V2 H16.6 V4 H21 V6 Z"/>
+  </g>
+</svg>
+        </a>
+        <nav class="site-nav" aria-label="Primary"><a href="/tools/">Tools</a>
+          <a href="/demo/">Demos</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/research/" aria-current="true">Research</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="page-title">
+<p class="eyebrow">Research · fifth study</p>
+<h1 id="page-title">Can a model judge whether a funder fits?</h1>
+<p class="lede">I'm a trustee of a small Hackney charity. Before building the <a class="govuk-link" href="/funding-watch/">funding watch</a>, I wanted to know whether a model could read a funder's &quot;what we fund&quot; page and say whether it fits us, the way I would. On 19 funders, no method beat simply answering &quot;relevant&quot; every time.</p>
+<p class="small muted">Run on 20 October 2026.</p>
+</section>
+<div class="govuk-inset-text">
+<p><strong>No tool came out of this.</strong> Judging fit stays with a person. The funding watch shows each funder's own wording and leaves the decision to whoever reads it.</p>
+</div>
+<section aria-labelledby="what-i-tried-title">
+<h2 id="what-i-tried-title">What I tried</h2>
+<p>I wrote down what the charity does in my own words: a wellbeing hub, room for local groups, partnerships and a food pantry, with beekeeping, a sports pitch and community gardens on the side. From how I'd been marking funders beforehand, I added one rule: funders that mainly support specific causes, such as young people or homelessness, aren't relevant.</p>
+<p>Then I compared four ways of judging a funder's page against my own marks:</p>
+<ol class="govuk-list govuk-list--number">
+<li><strong>Keywords</strong> on the page text, with no model.</li>
+<li><strong>Clef</strong>, Cloudflare's sorting model, answering yes or no for each of the charity's activities and applying the fixed rule.</li>
+<li><strong>Clairic</strong>, Cloudflare's reading model, quoting the page's sentences on priorities, who can apply and exclusions, before Clef answers the same questions from those sentences and applies the same rule.</li>
+<li><strong>Answering &quot;relevant&quot; every time</strong>, which is the bar any method has to beat.</li>
+</ol>
+<p>I fixed the design first, then ran each method once on 19 funders I'd marked without seeing any model output.</p>
+</section>
+<section id="result" aria-labelledby="result-title">
+<h2 id="result-title">What happened</h2>
+<p>Answering &quot;relevant&quot; every time got 12 of 19 right. Keywords got 12, Clef got 12, and Clairic followed by Clef got 13. One funder either way is noise, so none of them beat the bar.</p>
+<p>An earlier run on 22 funders I'd already marked looked better: Clairic followed by Clef agreed with me on 17. But I'd set the wrong bar for that run. I asked a method to beat keywords, when answering &quot;relevant&quot; every time already got 14 of 22. Against that, 17 was too narrow a margin to trust, and the lead disappeared on fresh funders.</p>
+<p>That first run also ruled out a general model for this job. Gemma 4 26B took 656 seconds for 22 pages, against 11 for Clef, and gave no answer at all on three of them.</p>
+</section>
+<section id="why" aria-labelledby="why-title">
+<h2 id="why-title">Why it went that way</h2>
+<p>The models read the pages correctly. My rule was the problem.</p>
+<p>Clef gave BBC Children in Need 0.95 for young people and 0.94 for wellbeing. It gave The Childhood Trust 0.97 for young people, 0.94 for wellbeing and 0.83 for food, and Clairic quoted its page exactly: &quot;We fund projects that alleviate the impact of poverty on children and young people in London.&quot; Applying my rule, the script turned both down.</p>
+<p>I'd marked both as relevant. Child poverty, wellbeing and food reach the families who use the pantry. My real judgement was more nuanced than the rule I'd written down from my own words, and I didn't see that until a model applied the rule faithfully.</p>
+<p>I could have rewritten the rule to fit, but that would mean tuning it on the same 19 marks I was scoring against. Properly testing a new rule meant gathering a third fresh set of funders, and that wasn't worth doing.</p>
+</section>
+<section id="decision" aria-labelledby="decision-title">
+<h2 id="decision-title">What I'm doing now</h2>
+<p>Fit stays a person's judgement. The part worth keeping was the funder's own sentence: with it in front of me, I can mark a new funder in seconds. The funding watch quotes the page's own wording beside every fact it shows, and never says whether a charity qualifies.</p>
+</section>
+<section id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">What this doesn't tell you</h2>
+<p>These results cover one charity, one person's marks and 19 funders. They don't show whether a better-written rule would work (I didn't test one) or how a chatbot does on the same pages. I didn't run one.</p>
+</section>
+<section aria-labelledby="the-detail-title">
+<h2 id="the-detail-title">The detail</h2>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">The numbers</span></summary>
+  <div class="govuk-details__text">
+    <div class="table-scroll">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">Second design, run once on 19 funders I marked without seeing any model output: 12 relevant, 7 not</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Method</th><th scope="col" class="govuk-table__header">Agrees with me, of 19</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">&quot;Relevant&quot; every time</th>
+        <td class="govuk-table__cell">12</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Keywords on the funder&#39;s page</th>
+        <td class="govuk-table__cell">12</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Clef, yes or no for each activity, then a fixed rule</th>
+        <td class="govuk-table__cell">12</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Clairic quotes three sentences, then Clef, then the same rule</th>
+        <td class="govuk-table__cell">13</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    <div class="table-scroll">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">First design, on 22 funders I had already marked: 14 relevant, 8 not</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Method</th><th scope="col" class="govuk-table__header">Agrees with me, of 22</th><th scope="col" class="govuk-table__header">Time for 22</th><th scope="col" class="govuk-table__header">Input tokens</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">&quot;Relevant&quot; every time</th>
+        <td class="govuk-table__cell">14</td><td class="govuk-table__cell">none</td><td class="govuk-table__cell">none</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Keywords on past grant wording</th>
+        <td class="govuk-table__cell">14</td><td class="govuk-table__cell">none</td><td class="govuk-table__cell">none</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Clef on the whole page</th>
+        <td class="govuk-table__cell">14</td><td class="govuk-table__cell">11 s</td><td class="govuk-table__cell">51,000</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Clairic lists, then Clef</th>
+        <td class="govuk-table__cell">17</td><td class="govuk-table__cell">20 s</td><td class="govuk-table__cell">61,000</td>
+      </tr>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header">Gemma 4 26B, one plain request</th>
+        <td class="govuk-table__cell">14, with 3 empty answers</td><td class="govuk-table__cell">656 s</td><td class="govuk-table__cell">50,000</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    <p>The first design used Clairic's open lists, which came back mostly as scraps such as "Dead" and "Skip", so the second asked it for three quoted sentences instead. All methods disagreed with me on the same four funders in the first run. On one of them I fetched its homelessness programme rather than its overview.</p>
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">How the test was set up</span></summary>
+  <div class="govuk-details__text">
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The task: from a funder&#39;s own &quot;what we fund&quot; page, say whether it fits the charity, as I would.</li><li>The profile, fixed before any run from my own words: a wellbeing space, space for people, partnerships and a food pantry, plus beekeeping, a sports pitch and community gardens. The rule: funders that mainly support specific causes such as young people or homelessness, rather than these activities, aren&#39;t relevant.</li><li>The funders came from a GrantNav export of past grants to Hackney organisations. I left out government departments because they have no &quot;what we fund&quot; page.</li><li>I fetched each page once on 20 October 2026 and kept it with its address and the time I fetched it.</li><li>Models: Clef and the first preview of Clairic on Cloudflare Workers AI, and Gemma 4 26B on the same service. The Cloudflare models cost about 1 to 2p for the first run.</li><li>First design: 22 funders I&#39;d already marked. Second design: fixed and recorded before the held-out run, with Gemma dropped. Clef answered nine yes-or-no questions, six on the charity&#39;s activities and three on specialist causes, and the rule called a funder relevant if the strongest activity answer was at least as strong as the strongest specialist one.</li><li>Held-out set: 20 funders from further down the same GrantNav ranking, which I marked before any method ran. I left one out before marking because its page needs JavaScript and gave 22 characters, which left 19. Five pages were thin homepages of around 650 characters.</li><li>The bar for the held-out run: beat answering &quot;relevant&quot; every time. Each method ran once, unchanged.</li>
+    </ul>
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Everything this doesn't show</span></summary>
+  <div class="govuk-details__text">
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Anything beyond one charity, one person&#39;s marks and 19 held-out funders. One funder either way changes the result.</li><li>Whether a better-written rule would work. Rewriting it after seeing these marks would fit it to them, and a third fresh set wasn&#39;t worth gathering.</li><li>How a chatbot does on the same pages. I didn&#39;t run one.</li><li>Whether I picked the right pages. On the first run, one funder&#39;s page was its homelessness programme rather than its overview.</li><li>Whether my marks are right. On three funders in the first run, my mark and the funder&#39;s own wording point different ways.</li><li>I didn&#39;t measure energy.</li>
+    </ul>
+  </div>
+</details>
+<details class="govuk-details">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Record source and dates</span></summary>
+  <div class="govuk-details__text">
+    <p>Copied on 2026-12-09 from issue 2 in dogwonder/kettle-cups-cloud and its result comments of 20 October 2026. This page is a reviewed copy of those counts. Building the site runs no model.</p>
+    <p>The script read public pages only, and sent nothing about the charity beyond the description above to any model. Models: <code>@cf/cloudflare/clef</code> and <code>@cf/cloudflare/clairic</code> on Cloudflare Workers AI, as they were on 20 October 2026, before Clairic was replaced on 18 November 2026; and <code>@cf/google/gemma-4-26b-a4b-it</code> on the same service.</p>
+  </div>
+</details>
+</section>
+
+    </main>
+    <footer class="site-footer">
+      <p>Kettle · small tools with results you can check</p>
+      <p><a href="/style-guide/">App style guide</a> · <a href="/privacy/">Privacy</a></p>
+      <p>Built from e000c21 on 2026-12-29. Loads no fonts, scripts or images from other hosts.</p>
+    </footer>
+  </body>
+</html>

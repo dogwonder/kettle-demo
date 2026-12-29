@@ -1,0 +1,164 @@
+{
+ "cup": "regulars",
+ "title": "Regulars",
+ "note": "The statements are made up. Reading a PDF was recorded on a Mac and is replayed here, so only these PDFs open. Everything after that runs for real in this page.",
+ "ready": "#choose-file",
+ "presets": [
+  {
+   "label": "Check a statement PDF",
+   "steps": [
+    {
+     "sample": "statement"
+    },
+    {
+     "wait": "#pages img"
+    }
+   ],
+   "until": "#review"
+  },
+  {
+   "label": "A balance that doesn’t add up",
+   "steps": [
+    {
+     "sample": "broken"
+    },
+    {
+     "wait": "#grid .to-check"
+    }
+   ],
+   "until": "#review"
+  },
+  {
+   "label": "A year of statements",
+   "steps": [
+    {
+     "sample": "year"
+    },
+    {
+     "wait": "#list .line"
+    }
+   ],
+   "until": "#result-title"
+  },
+  {
+   "label": "A price that went up",
+   "steps": [
+    {
+     "sample": "year"
+    },
+    {
+     "wait": "#list .line"
+    },
+    {
+     "click": "details.line[data-key=\"LUMEN STREAMING\"] > summary"
+    }
+   ],
+   "until": "details.line[data-key=\"LUMEN STREAMING\"] table"
+  },
+  {
+   "label": "What was new in October",
+   "steps": [
+    {
+     "sample": "year"
+    },
+    {
+     "wait": "#list .line"
+    },
+    {
+     "select": "#since",
+     "value": "2025-10-01"
+    },
+    {
+     "click": "details.first-time > summary"
+    }
+   ],
+   "until": "details.first-time table"
+  }
+ ],
+ "samples": [
+  {
+   "name": "statement",
+   "label": "a made-up statement PDF",
+   "files": [
+    {
+     "name": "statement.pdf",
+     "type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "name": "broken",
+   "label": "a made-up statement PDF with a misprinted amount",
+   "files": [
+    {
+     "name": "statement-broken.pdf",
+     "type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "name": "year",
+   "label": "a made-up year of statements, twelve files",
+   "files": [
+    {
+     "name": "statement-2025-01.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-02.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-03.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-04.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-05.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-06.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-07.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-08.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-09.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-10.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-11.csv",
+     "type": "text/csv"
+    },
+    {
+     "name": "statement-2025-12.csv",
+     "type": "text/csv"
+    }
+   ]
+  }
+ ],
+ "credits": [],
+ "leftOut": [],
+ "replayed": 2,
+ "replays": "reading a statement PDF",
+ "captured": {
+  "on": "2026-12-29",
+  "commit": "2de0d69",
+  "cupChanged": false,
+  "slowestMs": 620
+ }
+}

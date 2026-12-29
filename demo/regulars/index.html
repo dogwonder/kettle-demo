@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Regulars demo · Kettle</title>
+    <meta name="description" content="Regulars, as it is in the app, on prepared samples. The statements are made up. Reading a PDF was recorded on a Mac and is replayed here, so only these PDFs open. Everything after that runs for real in this page.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="/site.css">
+    <script type="module" src="/demo/outer.js"></script>
+    <script src="/stats.js" data-endpoint="https://stats.co-local.co.uk/c" data-site="kttl" data-page="demo/regulars" defer></script>
+  </head>
+  <body class="demo">
+    <header class="demo-strip">
+      <p class="demo-strip__what">
+        <strong class="govuk-tag">Demo</strong>
+        <span><a class="govuk-link" href="/regulars/">Regulars</a>, as it is in the app. The statements are made up. Reading a PDF was recorded on a Mac and is replayed here, so only these PDFs open. Everything after that runs for real in this page. <a class="govuk-link" href="/privacy/">Privacy</a></span>
+      </p>
+      <p class="demo-strip__try" id="demo-try" hidden>
+        <span>Examples:</span>
+        <button type="button" class="govuk-button govuk-button--secondary" data-preset="0">Check a statement PDF</button>
+        <button type="button" class="govuk-button govuk-button--secondary" data-preset="1">A balance that doesn’t add up</button>
+        <button type="button" class="govuk-button govuk-button--secondary" data-preset="2">A year of statements</button>
+        <button type="button" class="govuk-button govuk-button--secondary" data-preset="3">A price that went up</button>
+        <button type="button" class="govuk-button govuk-button--secondary" data-preset="4">What was new in October</button>
+      </p>
+      <p class="demo-strip__said" id="demo-said" role="status" aria-live="polite"></p>
+    </header>
+    <noscript><p class="demo-unavailable">This demo needs JavaScript. <a class="govuk-link" href="/regulars/">The Regulars page</a> describes the tool without it.</p></noscript>
+    <p class="demo-unavailable" id="demo-unavailable" hidden>This demo can't run in this browser window because the browser has turned off service workers, which replay the tool's answers. <a class="govuk-link" href="/regulars/">The Regulars page</a> describes the tool.</p>
+    <iframe class="demo-frame" id="demo-frame" title="Regulars: the page from the app"></iframe>
+    <script type="application/json" id="demo-data">{"cup":"regulars","title":"Regulars","note":"The statements are made up. Reading a PDF was recorded on a Mac and is replayed here, so only these PDFs open. Everything after that runs for real in this page.","ready":"#choose-file","presets":[{"label":"Check a statement PDF","steps":[{"sample":"statement"},{"wait":"#pages img"}],"until":"#review"},{"label":"A balance that doesn’t add up","steps":[{"sample":"broken"},{"wait":"#grid .to-check"}],"until":"#review"},{"label":"A year of statements","steps":[{"sample":"year"},{"wait":"#list .line"}],"until":"#result-title"},{"label":"A price that went up","steps":[{"sample":"year"},{"wait":"#list .line"},{"click":"details.line[data-key=\"LUMEN STREAMING\"] > summary"}],"until":"details.line[data-key=\"LUMEN STREAMING\"] table"},{"label":"What was new in October","steps":[{"sample":"year"},{"wait":"#list .line"},{"select":"#since","value":"2025-10-01"},{"click":"details.first-time > summary"}],"until":"details.first-time table"}],"samples":[{"name":"statement","label":"a made-up statement PDF","files":[{"name":"statement.pdf","type":"application/pdf"}]},{"name":"broken","label":"a made-up statement PDF with a misprinted amount","files":[{"name":"statement-broken.pdf","type":"application/pdf"}]},{"name":"year","label":"a made-up year of statements, twelve files","files":[{"name":"statement-2025-01.csv","type":"text/csv"},{"name":"statement-2025-02.csv","type":"text/csv"},{"name":"statement-2025-03.csv","type":"text/csv"},{"name":"statement-2025-04.csv","type":"text/csv"},{"name":"statement-2025-05.csv","type":"text/csv"},{"name":"statement-2025-06.csv","type":"text/csv"},{"name":"statement-2025-07.csv","type":"text/csv"},{"name":"statement-2025-08.csv","type":"text/csv"},{"name":"statement-2025-09.csv","type":"text/csv"},{"name":"statement-2025-10.csv","type":"text/csv"},{"name":"statement-2025-11.csv","type":"text/csv"},{"name":"statement-2025-12.csv","type":"text/csv"}]}],"credits":[],"leftOut":[],"replayed":2,"replays":"reading a statement PDF","captured":{"on":"2026-12-29","commit":"2de0d69","cupChanged":false,"slowestMs":620}}</script>
+  </body>
+</html>
